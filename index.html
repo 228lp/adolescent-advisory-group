@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adolescent Advisory Group (AAG) Information Pack</title>
+  <style>
+    :root {
+      --bg: #f6f2f2ff;
+      --card: #f4f4f4;
+      --text: #111111;
+      --muted: #444444;
+      --pink: #fc6e6d;
+      --green: #02b086;
+      --cyan: #8dd1f4;
+      --yellow: #ffbf02;
+      --border: rgba(0,0,0,0.12);
+      --shadow: 0 10px 24px rgba(0,0,0,0.06);
+      --max-width: 900px;
+      --radius: 24px;
+      --button-colour: #febda7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 10px 0 8px;
+    }
+
+    .hero-title {
+      display: inline-block;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-size: clamp(2.2rem, 7vw, 4.3rem);
+      margin: 10px 0 16px;
+    }
+
+    .hero-title span {
+      display: block;
+      background: var(--pink);
+      padding: 10px 18px;
+      margin: 0 auto;
+      width: fit-content;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      max-width: 760px;
+      margin: 10px auto 0;
+      text-align: center;
+    }
+
+    .hero-sub br { display:none; }
+
+    .nav-stack {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin: 28px 0 20px;
+    }
+
+    .nav-stack {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 20px;
+}
+
+.nav-stack a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.98rem;
+  background: white;
+  border: 2px solid #000;
+  border-radius: 22px;
+  padding: 12px 14px;
+  box-shadow: 4px 4px 0 #000;
+}
+
+/* First row: two centred buttons, same size as the others */
+.nav-stack a:nth-child(1) {
+  grid-column: 2 / span 2;
+}
+
+.nav-stack a:nth-child(2) {
+  grid-column: 4 / span 2;
+}
+
+/* Second row: three same-size buttons */
+.nav-stack a:nth-child(3) {
+  grid-column: 1 / span 2;
+}
+
+.nav-stack a:nth-child(4) {
+  grid-column: 3 / span 2;
+}
+
+.nav-stack a:nth-child(5) {
+  grid-column: 5 / span 2;
+}
+
+.nav-stack::-webkit-scrollbar { 
+  display: none; 
+}
+
+.nav-stack::-webkit-scrollbar-thumb { 
+  background: transparent; 
+  border-radius: 999px; 
+}
+    .section {
+      position: relative;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .label {
+      display: inline-block;
+      padding: 9px 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .label-pink { background: var(--pink); }
+    .label-green { background: var(--green); }
+    .label-cyan { background: var(--cyan); }
+    .label-yellow { background: var(--yellow); }
+
+    p { margin: 0 0 12px; }
+    ul { margin: 8px 0 0; padding-left: 1.2rem; }
+    li + li { margin-top: 8px; }
+
+    .small-note {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .simple-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .mini-card {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 18px;
+      padding: 14px 14px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .time-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .time-tag {
+      font-weight: 800;
+      background: var(--yellow);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .callout {
+      background: white;
+      padding: 14px 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .apply-box {
+      background: white;
+      border: 2px solid #000;
+      border-radius: 24px;
+      padding: 18px;
+      margin-top: 10px;
+      box-shadow: 6px 6px 0 #000;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #000;
+      font-weight: 900;
+      background: var(--button-colour);
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 2px solid #000;
+      transition: filter 0.3s ease, transform 0.2s ease;
+    }
+
+    .button:hover {
+      filter: brightness(0.85);
+      transform: translateY(-1px);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .contact-card a {
+      color: #000;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .logo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .logo-left, .logo-right {
+      height: 40px;
+    }
+
+    @media (min-width: 700px) {
+      .wrap { padding: 28px 24px 70px; }
+      .section { padding: 28px 24px; }
+      .simple-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-stack {
+        gap: 10px;
+      }
+
+      .nav-stack a {
+        font-size: 0.86rem;
+        padding: 10px 8px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    
+    <div class="logo-bar">
+      <img src="cambridge-logo.png" alt="University of Cambridge logo" class="logo-left">
+      <img src="BLaB_logo_horizontal_light_transparent.png" alt="BLaB Lab logo" class="logo-right">
+    </div>
+
+    <div style="position:relative; z-index:1;">
+      <section class="hero">
+        <h1 class="hero-title">
+          <span>Join Our</span>
+          <span>Adolescent</span>
+          <span>Advisory Group</span>
+        </h1>
+        <p class="hero-sub">Share your ideas about our work to help improve language learning research</p>
+      </section>
+
+      <nav class="nav-stack" aria-label="Quick navigation">
+        <a href="#about">What is AAG?</a>
+        <a href="#join">Who can join?</a>
+        <a href="#helping">What you’ll do</a>
+        <a href="#time">Time commitment</a>
+        <a href="#safety">Safety &amp; privacy</a>
+      </nav>
+
+      <section class="section" id="about">
+        <div class="label label-green">What is AAG?</div>
+        <p>The Adolescent Advisory Group (AAG) is part of a research project run by the Brain, Language, and Bilingulism Lab at the University of Cambridge, exploring how we can improve language learning for young people.</p>
+        <p>We want young people to help shape our research so that it is <strong>clear</strong>, <strong>engaging</strong>, <strong>inclusive</strong> and <strong>relevant</strong> to you.</p>
+        <p>You would not be taking part in the research itself, instead you would be acting as an <strong>advisor</strong>.</p>
+      </section>
+      
+      <section class="section" id="join">
+        <div class="label label-yellow">Who can join?</div>
+        <ul>
+          <li>Aged 10 to 24 years old</li>
+          <li>Currently learning or have learned a language in addition to your native language</li>
+        </ul>
+        <div class="callout">No special knowledge or skills are needed - just your perspective and lived experience.</div>
+      </section>
+
+      <section class="section" id="helping">
+        <div class="label label-cyan">What you’ll do</div>
+        <ul>
+          <li>Review study materials, e.g., instructions and information sheets</li>
+          <li>Test online language and learning tasks</li>
+          <li>Share your ideas and opinions on what works well, what feels unclear, boring, difficult, or confusing, and suggest improvements</li>
+        </ul>
+        <div class="callout">Your feedback will directly influence how the study is designed and carried out.</div>
+      </section>
+
+      <section class="section" id="time">
+        <div class="label label-pink">Time commitment</div>
+        <p>There will be <strong>four advisory sessions</strong> in total. Before each session, you will receive materials to review, which is expected to take around 15 minutes. The meetings are online via Microsoft Teams, and will be scheduled according to member availability.</p>
+        <p>We expect all members to make every effort to attend all four sessions.</p>
+
+        <div class="simple-grid" style="margin-top:14px;">
+          <div class="mini-card">
+            <div class="time-row">
+              <strong>Session 1</strong>
+              <span class="time-tag">~30 mins</span>
+            </div>
+            <p>Introductions and share feedback on written materials - late May.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="time-row">
+              <strong>Session 2</strong>
+              <span class="time-tag">~45 mins</span>
+            </div>
+            <p>Review research outcomes and presentation accessibility - early July.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="time-row">
+              <strong>Session 3</strong>
+              <span class="time-tag">~45 mins</span>
+            </div>
+            <p>Provide feedback on study experiments and pilot tests - early August.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="time-row">
+              <strong>Session 4</strong>
+              <span class="time-tag">~45 mins</span>
+            </div>
+            <p>Pilot the language learning programme and give feedback - early September.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="label label-green">What you’ll get</div>
+        <ul>
+          <li>Paid <strong>£96.30</strong>* in digital vouchers</li>
+          <li>Certificate of involvement</li>
+          <li>Great experience for your CV and reference upon request</li>
+          <li>The chance to directly influence research at the University of Cambridge</li>
+        </ul>
+        <p class="small-note" style="margin-top:12px;">*Total for all four sessions.</p>
+      </section>
+
+      <section class="section" id="safety">
+        <div class="label label-yellow">Safety &amp; privacy</div>
+        <p>To assure the safety and privacy of group members, we have the following procedures in place:</p>
+        <ul>
+          <li>The group facilitator is a university researcher experienced in advisory groups with a clear enhanced DBS check</li>
+          <li>No private 1-to-1 messaging between researchers or advisors beyond session-related communication</li>
+          <li>Only essential personal information will be collected and stored securely on University of Cambridge systems</li>
+          <li>Your feedback will be anonymised if used in any reports or outputs</li>
+        </ul>
+        <div class="callout">If you are under 18, a parent or guardian will need to give consent, and we will invite them to be present or nearby during sessions.</div>
+      </section>
+
+      <section class="section">
+        <div class="label label-cyan">Who is running the AAG?</div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p><strong>Lois Ann Parri</strong><br>Group Lead and PhD Researcher</p>
+            <p>Brain, Language &amp; Bilingualism Lab<br>Department of Psychology<br>University of Cambridge</p>
+            <p><a href="mailto:lap68@cam.ac.uk">lap68@cam.ac.uk</a></p>
+          </div>
+
+          <div class="contact-card">
+            <p><strong>Dr Mirjana Bozic</strong><br>Primary Supervisor</p>
+            <p>Brain, Language &amp; Bilingualism Lab<br>Department of Psychology<br>University of Cambridge</p>
+            <p><a href="mailto:mb383@cam.ac.uk">mb383@cam.ac.uk</a></p>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer">For any further queries, please email <a href="mailto:lap68@cam.ac.uk">lap68@cam.ac.uk</a></p>
+      <p class="footer">This page does not collect personal data. Basic anonymous website traffic data may be collected by the hosting platform.</p>
+    </div>
+  </main>
+</body>
+</html>
